@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pr}{\gamma_R^P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\title{Perfect Roman domination in the generalized\\Petersen graphs \(P(n,3)\)}
+\author{}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the perfect Roman domination number of \(P(n,3)\) for every
+\(n\ge7\), a case proposed by Doğan and Toprakkaya. Its value is
+\(4\lceil n/4\rceil\) with the single exception \(n=9\), where it equals
+\(10\). We encode the positions of the vertices labeled \(2\) in a
+256-state weighted digraph. An entrywise identity between its length-22
+and length-26 walk costs proves an exact recurrence for all subsequent
+lengths. The finite identity can be checked with a short integer
+computation. In comparison with ordinary Roman domination, the unique
+neighbor requirement costs two additional units exactly when
+\(n\equiv1\pmod4\) and \(n\ge13\).
+\end{abstract}
+
+\section{The result}
+
+Let \(n\ge7\). The generalized Petersen graph \(P(n,3)\) has vertices
+\(u_i,v_i\) indexed by \(i\in\Z/n\Z\) and edges
+\[
+u_i u_{i+1},\qquad u_i v_i,\qquad v_i v_{i+3}
+\quad (i\in\Z/n\Z).
+\]
+The bound on \(n\) ensures that the three neighbors of each vertex are
+distinct. A perfect Roman dominating function is a labeling
+\(f:V\to\{0,1,2\}\) such that each vertex labeled \(0\) has exactly one
+neighbor labeled \(2\). Write \(\pr(G)\) for the minimum of
+\(\sum_{v\in V(G)}f(v)\) over such functions.
+
+Doğan and Toprakkaya determined \(\pr(P(n,2))\). In their concluding
+section they proposed determining the answer for \(P(n,3)\) using
+the rotational symmetry and a transfer digraph \cite[Sec.~7]{dt}.
+We carry out this program with binary states that record only the
+positions labeled \(2\).
+
+\begin{theorem}\label{thm:main}
+For every \(n\ge7\),
+\[
+\pr(P(n,3))=
+\begin{cases}
+10,&n=9,\\
+4\lceil n/4\rceil,&n\ne9.
+\end{cases}
+\]
+\end{theorem}
+
+The answer for \(4\mid n\) also follows from the perfect codes of this
+family \cite[Thm.~1.1]{wz}. In a cubic graph on \(2n\) vertices, the
+numbers \(a,b,c\) of vertices labeled \(0,1,2\), respectively, satisfy
+\(a\le3c\). Thus \(b+2c\ge n\); any set whose closed neighborhoods
+partition the vertices gives a labeling of weight \(n\) by placing a
+\(2\) at each center and a \(0\) elsewhere.
+
+For ordinary Roman domination a \(0\) needs at least one neighbor
+labeled \(2\). Zhang, Shao and Xu determined the ordinary minimum for
+\(P(n,3)\) as \(n,n+1,n+2,n+1\) in the four residue classes
+\(0,1,2,3\) modulo four, respectively \cite[Thm.~3]{zsx}.
+Comparison with Theorem~\ref{thm:main} gives a gap of two for
+\(n=13,17,21,\ldots\) and equality in every other case.
+
+\section{From labels to closed walks}
+
+For a vertex set \(S\), let \(U(S)\) be the set of vertices outside \(S\)
+with exactly one neighbor in \(S\). If \(S\) is the prescribed set of
+vertices labeled \(2\), then the cheapest labeling assigns \(0\) to
+\(U(S)\) and \(1\) to the remaining vertices outside \(S\). Each choice
+is independent once \(S\) is given, since only a neighbor's membership in
+\(S\) affects a zero label. The resulting minimum weight is
+\begin{equation}
+2n+|S|-|U(S)|.
+\label{eq:set}
+\end{equation}
+Minimizing \eqref{eq:set} over \(S\) is the perfect differential
+identity of Cabrera Martínez and Rodríguez-Velázquez
+\cite[Thm.~4.2]{crv}.
+
+For example, in \(P(9,3)\) take \(S=\{u_0,u_6,v_2,v_4\}\).
+The four centers have disjoint closed neighborhoods, leaving just
+\(u_3\) and \(v_3\) outside their union. Putting \(1\) on these two
+vertices, \(2\) on \(S\) and \(0\) elsewhere gives weight \(10\).
+
+Write \(x_i=\mathbf1_{\{u_i\in S\}}\) and \(y_i=\mathbf1_{\{v_i\in S\}}\).
+Define the label cost for a vertex with membership bit \(b\) and
+\(j\) selected neighbors by
+\[
+h(b,j)=
+\begin{cases}2,& b=1,\\ 0,& b=0,\ j=1,\\ 1,& b=0,\ j\ne1.\end{cases}
+\]
+At step \(i\) retain the following eight bits:
+\[
+s_i=(x_{i-1},x_i,\ y_{i-3},y_{i-2},y_{i-1},y_i,y_{i+1},y_{i+2}).
+\]
+Given \(s_i=(a,b,c,d,e,f,g,h')\), choose
+\((p,q)\in\{0,1\}^2\). The arc and its weight are
+\begin{align}
+(a,b,c,d,e,f,g,h') &\longrightarrow (b,p,d,e,f,g,h',q),
+   \label{eq:arc}\\
+w &= h(b,a+p+f)+h(f,c+q+b).
+   \label{eq:cost}
+\end{align}
+Here \(p=x_{i+1}\) and \(q=y_{i+3}\). The two terms are the labels paid
+for \(u_i\) and \(v_i\), respectively. The digraph has \(2^8=256\)
+states and \(4\cdot256=1024\) arcs.
+
+\begin{lemma}\label{lem:trace}
+For \(n\ge7\), the smallest weight of a closed walk of length \(n\) in
+this digraph equals \(\pr(P(n,3))\).
+\end{lemma}
+\begin{proof}
+Every indexed cyclic pair of bit strings \((x_i,y_i)\) yields a closed
+walk by \eqref{eq:arc}, with weight given by \eqref{eq:set}.
+Conversely, index the successive states of a closed walk by
+\(i\in\Z/n\Z\). Define \(x_i\) and \(y_i\) from the second and sixth
+coordinates of state \(i\). By the shift in \eqref{eq:arc}, the first
+coordinate is \(x_{i-1}\); the six final coordinates are the shifted
+values \(y_{i-3},\ldots,y_{i+2}\). This holds across the last arc by
+closure. Thus the walk reconstructs the same eight-bit windows from
+one cyclic pair of strings. Its weight sums the cheapest permissible
+labels for precisely that choice of \(S\). Taking minima gives the claim.
+\end{proof}
+
+\section{The finite identity and its consequence}
+
+For states \(s,t\), let \(D_m(s,t)\) be the minimum weight of an
+exactly \(m\)-step walk from \(s\) to \(t\). Use \(+\infty\) for
+infeasibility. Set \(D_0(s,t)=0\) for \(s=t\), and \(+\infty\)
+otherwise. Inspecting the last arc gives
+\begin{equation}
+D_{m+1}(s,t)=\min_{p\to t}\{D_m(s,p)+w(p,t)\}.
+\label{eq:rec}
+\end{equation}
+Write \(g_m=\min_s D_m(s,s)\).
+
+\begin{lemma}\label{lem:finite}
+All entries of \(D_{22}\) are finite and
+\[
+D_{26}(s,t)=D_{22}(s,t)+4\qquad\text{for every }s,t.
+\]
+The finite diagonal minima are as follows.
+\[
+\begin{array}{c|rrrrrrrrrr}
+m & 7&8&9&10&11&12&13&14&15&16\\
+g_m&8&8&10&12&12&12&16&16&16&16\\ \hline
+m &17&18&19&20&21&22&23&24&25&26\\
+g_m&20&20&20&20&24&24&24&24&28&28
+\end{array}
+\]
+\end{lemma}
+\begin{proof}[Finite verification]
+The following pseudocode specifies the enumeration. All finite entries
+are integers. \texttt{verify.py} executes it using the recurrence above
+and checks each equality individually.
+\begin{verbatim}
+Q = all eight-tuples over {0,1}
+for s=(a,b,c,d,e,f,g,h') in Q, (p,q) in {0,1}^2:
+    t = (b,p,d,e,f,g,h',q)
+    incoming[t].append((s, h(b,a+p+f) + h(f,c+q+b)))
+D = zero on the diagonal, infinity elsewhere
+for m = 1,...,26:
+    E[s,t] = min(D[s,r] + w for (r,w) in incoming[t])
+             for every (s,t) in Q x Q
+    D = E
+    if m >= 7: check min(D[s,s] for s in Q) against the table
+    if m == 22: save a copy of D as B
+for (s,t) in Q x Q:
+    check B[s,t] is finite and D[s,t] == B[s,t] + 4
+\end{verbatim}
+The last loop checks \(65{,}536\) ordered pairs. Independently of the
+matrix computation, the checker also forms the explicit neighbor lists
+for \(n=7,8,9\) and minimizes \eqref{eq:set} over all \(2^{2n}\)
+subsets. It obtains the minima \(8,8,10\), attained by \(7,4,9\)
+indexed sets of centers, respectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(D_{m+4}=D_m+4\) entrywise, then applying \eqref{eq:rec} to both
+sides gives
+\[
+D_{m+5}(s,t)
+=\min_{p\to t}\bigl(D_m(s,p)+4+w(p,t)\bigr)
+=D_{m+1}(s,t)+4.
+\]
+Lemma~\ref{lem:finite} starts this induction at \(m=22\). Hence
+\(g_{m+4}=g_m+4\) for every \(m\ge22\). The four values at
+\(m=22,23,24,25\) are \(24,24,24,28\); they agree with
+\(4\lceil m/4\rceil\), which has the same recurrence. The remaining
+lengths \(7\) through \(21\) are in the table. Lemma~\ref{lem:trace}
+identifies these numbers with the graph invariant.
+\end{proof}
+
+Consequently the excess \(\pr(P(n,3))-n\) has least eventual period
+four: from \(n=10\) onward its values in residue order \(0,1,2,3\)
+are \(0,3,2,1\), all distinct. The shift by four already holds for
+the scalar optimum from \(n=10\), and fails at \(n=9\) since
+\(g_{13}-g_9=6\).
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/passionsugar/petersen-perfect-roman/releases/tag/v1.0.0}{versioned proof archive}
+contains the source of the Lean theorem and a separate Python verifier.
+With Lean 4.8.0, \texttt{lake build} checks that the stated minimum is
+attained and is a lower bound for every admissible labeling.
+The two finite computations use \texttt{native\_decide}, which places
+Lean's compiler in the trusted base. The command \texttt{python verify.py}
+independently regenerates the matrices from incoming arcs, while Lean's
+recurrence uses outgoing arcs. The Python checker requires only the
+standard library (Python 3.10 or newer). OpenAI Codex generated the
+manuscript, proof and verification programs at the depositor's request.
+This public research manuscript has not undergone journal peer review.
+
+\begin{thebibliography}{9}
+\bibitem{crv}
+A.~Cabrera Martínez and J.~A.~Rodríguez-Velázquez.
+On the perfect differential of a graph.
+\emph{Quaestiones Mathematicae} \textbf{45} (2022), 327--345.
+\doi{10.2989/16073606.2020.1858992}.
+\bibitem{dt}
+D.~Doğan and E.~N.~Toprakkaya.
+Perfect Roman domination number of generalized Petersen graphs \(P(n,2)\).
+\emph{Symmetry} \textbf{18} (2026), article 1942.
+\doi{10.3390/sym18111942}.
+\bibitem{wz}
+X.~Wang and J.~Zhang. Classification of perfect and total perfect codes
+in generalized Petersen graphs.
+\href{https://arxiv.org/abs/2603.20722}{arXiv:2603.20722} (2026).
+\bibitem{zsx}
+Z.~Zhang, Z.~Shao and X.~Xu.
+\href{https://combinatorialpress.com/jcmcc-articles/volume-089/on-the-roman-domination-numbers-of-generalized-petersen-graphs/}{On the Roman domination numbers of generalized Petersen graphs}.
+\emph{Journal of Combinatorial Mathematics and Combinatorial Computing}
+\textbf{89} (2014), 311--320.
+\end{thebibliography}
+\end{document}
